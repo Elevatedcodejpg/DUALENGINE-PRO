@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoIntel AI - Market Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- TradingView Advanced Chart Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="pulse-dot"></span>
+            <h1>CryptoIntel <span>AI</span></h1>
+        </div>
+        <div class="global-stats" id="globalStats" style="display: none;">
+            <!-- Hidden as requested -->
+        </div>
+        <div class="nav-controls">
+            <button id="themeToggle">🌓</button>
+            <button id="settingsBtn">⚙️</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar / Watchlist -->
+        <aside class="sidebar">
+            <div class="search-box">
+                <input type="text" id="coinSearch" placeholder="Search coins (e.g., BTC, ETH)...">
+            </div>
+
+            <div class="section-title">Trending 🔥</div>
+            <ul class="coin-list" id="trendingList"></ul>
+
+            <div class="section-title">Market Top 100</div>
+            <ul class="coin-list" id="marketList"></ul>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Asset Header -->
+            <div class="asset-header">
+                <div class="asset-info">
+                    <img id="assetIcon" src="" alt="Icon" style="display:none;">
+                    <div>
+                        <h2 id="assetName">Select a Coin</h2>
+                        <div class="asset-price" id="assetPrice">$0.00</div>
+                    </div>
+                </div>
+                <div class="asset-metrics">
+                    <div class="metric"><span class="label">24h Vol:</span> <span id="assetVol">-</span></div>
+                    <div class="metric"><span class="label">Market Cap:</span> <span id="assetCap">-</span></div>
+                    <div class="metric"><span class="label">24h Change:</span> <span id="assetChange">-</span></div>
+                </div>
+            </div>
+
+            <!-- TradingView Chart Container -->
+            <div class="tv-container" id="tvContainer">
+                <div class="tv-header">
+                    <h3>Live Market Chart</h3>
+                    <button id="fullscreenBtn">⛶ Fullscreen</button>
+                </div>
+                <div id="tv_chart_widget"></div>
+            </div>
+
+            <!-- AI Signal Panel -->
+            <div class="signal-panel neutral" id="signalPanel">
+                <div class="signal-header">
+                    <h3>AI DECISION MODEL</h3>
+                    <div class="confidence-meter">
+                        <span>Confidence: <span id="confidenceScore">0</span>%</span>
+                        <div class="progress-bar"><div class="progress" id="confidenceBar"></div></div>
+                    </div>
+                </div>
+                <div class="signal-result" id="signalResult">NEUTRAL</div>
+                <p class="market-summary" id="marketSummary">Monitoring market structure, zones, and multi-timeframe candle behavior.</p>
+            </div>
+
+            <!-- Grid Layout for Analysis -->
+            <div class="dashboard-grid">
+                <!-- Explainable AI Reasons -->
+                <div class="card">
+                    <h3>Explainable AI Reasoning</h3>
+                    <ul class="reason-list" id="aiReasons">
+                        <li>Awaiting data...</li>
+                    </ul>
+                </div>
+
+                <!-- Technical Breakdown -->
+                <div class="card">
+                    <h3>Indicator Breakdown</h3>
+                    <div class="breakdown-grid" id="indicatorBreakdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Timeframe Alignment -->
+                </div>
+                </div>
+                </div>
+
+                <div class="card">
+                    <h3>Multi-Timeframe Alignment</h3>
+                    <div class="timeframe-grid" id="timeframeBreakdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Risk Management -->
+                </div>
+
+                <div class="card risk-card">
+                    <h3>Risk Management Engine</h3>
+                    <div class="analysis-mode-wrap">
+                        <div id="analysisModeSwitch" class="analysis-mode-switch" role="tablist" aria-label="Analysis mode switch">
+                            <button id="swingModeBtn" class="mode-btn active" data-mode="swing">Standard</button>
+                            <button id="scalpModeBtn" class="mode-btn" data-mode="scalp">Scalping</button>
+                        </div>
+                        <button id="analyzeBtn" class="analyze-btn">Analyze</button>
+                    </div>
+                    <div class="risk-metrics" id="riskMetrics">
+                        <div class="metric-row"><span>Suggested Entry:</span> <strong id="riskEntry">-</strong></div>
+                        <div class="metric-row"><span>Stop Loss:</span> <strong id="riskSL" class="danger">-</strong></div>
+                        <div class="metric-row"><span>Take Profit 1:</span> <strong id="riskTP1" class="success">-</strong></div>
+                        <div class="metric-row"><span>Take Profit 2:</span> <strong id="riskTP2" class="success">-</strong></div>
+                        <div class="metric-row"><span>Risk/Reward:</span> <strong id="riskRR">-</strong></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h2>Settings</h2>
+            <label>
+                AI Confidence Threshold (%)
+                <input type="range" id="confidenceThreshold" min="50" max="95" value="60">
+                <span id="thresholdVal">60%</span>
+            </label>
+            <label>
+                <input type="checkbox" id="soundAlerts" checked> Enable Sound Alerts
+            </label>
+            <label>
+                <input type="checkbox" id="browserNotifications"> Enable Browser Notifications
+            </label>
+            <button id="saveSettingsBtn">Save</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
